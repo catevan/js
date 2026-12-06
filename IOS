@@ -1,0 +1,16 @@
+
+[Rule]
+# iOS 更新检查
+DOMAIN,mesu.apple.com,REJECT
+DOMAIN,gdmf.apple.com,REJECT
+DOMAIN,xp.apple.com,REJECT
+DOMAIN,ns.itunes.apple.com,REJECT
+DOMAIN,gg.apple.com,REJECT
+
+# iOS 更新下载
+DOMAIN,appldnld.apple.com,REJECT
+DOMAIN,updates.cdn-apple.com,REJECT
+DOMAIN,updates-http.cdn-apple.com,REJECT
+
+# 其他更新目录
+DOMAIN,gdmf-ados.apple.com,REJECT
