@@ -1,0 +1,38 @@
+name: PingMe 每日签到与视频奖励
+desc: PingMe 自动获取 CK、保存邀请码、每日签到及 5 次视频奖励（Stash 覆写）
+
+arguments-version: 1
+arguments:
+  capture:
+    type: switch
+    title: 获取 CK
+    description: 首次使用或 CK 失效时开启，进入 PingMe「我的」页捕获凭证与邀请码；获取成功后建议关闭
+    default: false
+
+http:
+  mitm:
+    - api.pingmeapp.net
+  script:
+    - match: ^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
+      name: pingme
+      type: request
+      require-body: false
+      timeout: 10
+      argument: '{"capture":${args.capture|json}}'
+    - match: ^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode
+      name: pingme
+      type: response
+      require-body: true
+      timeout: 10
+      argument: '{"capture":${args.capture|json}}'
+
+cron:
+  script:
+    - name: pingme
+      cron: "25 8 * * *"
+      timeout: 240
+
+script-providers:
+  pingme:
+    url: https://raw.githubusercontent.com/catevan/js/refs/heads/main/pingme.js
+    interval: 86400
