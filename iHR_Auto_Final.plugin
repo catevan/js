@@ -1,5 +1,5 @@
 #!name = i人事考勤全自动助手 (V3)
-#!desc = 【IT副经理专用】单文件版。开启“抓取模式”打卡录制数据，关闭后在任何地方点击打卡即实现位置劫持。
+#!desc = 单文件版。开启“抓取模式”打卡录制数据，关闭后在任何地方点击打卡即实现位置劫持。
 #!author = Gemini
 #!icon = https://raw.githubusercontent.com/lpdshare/loon-icon/master/i-rensari.png
 
