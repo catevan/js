@@ -1,0 +1,25 @@
+#!name = 捷停车
+#!desc = 每日签到 / 浏览找优惠 / 浏览车位优选。启用后微信打开捷停车小程序自动抓取登录态；可导出到青龙面板执行
+#!author = che
+#!date = 2026-12-25
+#!tag = 签到,捷停车
+#!system = iOS,iPadOS
+
+[Argument]
+enableCapture = switch,true,tag=抓取登录态,desc=打开小程序时自动保存登录态
+enableCron = switch,false,tag=Loon定时执行,desc=青龙面板执行时保持关闭避免同一天重复跑
+cronExpression = input,"15 8 * * *",tag=定时表达式,desc=仅开启Loon定时执行后生效
+doBrowse = switch,true,tag=浏览任务,desc=浏览找优惠和浏览车位优选
+videoMax = input,0,type=number,tag=看视频次数,desc=0为关闭有风控风险按需开启
+enableReport = switch,true,tag=埋点上报,desc=模拟小程序埋点上报
+notify = switch,true,tag=结果通知,desc=执行结束推送通知
+debugTasks = switch,false,tag=任务明细日志,desc=打印每个任务的状态明细
+
+[Script]
+http-response ^https?:\/\/www\.jslife\.com\.cn\/wxhttp\/ script-path=jtc.js, requires-body=true, timeout=20, tag=捷停车抓token, enable={enableCapture}, argument=[{notify}]
+cron {cronExpression} script-path=jtc.js, timeout=600, tag=捷停车定时任务, enable={enableCron}, argument=[{doBrowse},{videoMax},{enableReport},{notify},{debugTasks}]
+generic script-path=jtc.js, timeout=600, tag=捷停车立即执行, img-url=play.circle, argument=[{doBrowse},{videoMax},{enableReport},{notify},{debugTasks}]
+generic script-path=jtc.js, timeout=30, tag=捷停车导出登录态, img-url=square.and.arrow.up, argument="mode=export"
+
+[Mitm]
+hostname = www.jslife.com.cn
