@@ -15,5 +15,5 @@ force = switch,false,tag=强制同步,desc=打开后忽略变化检测全部重�
 qlNode = input,"",tag=指定节点/策略组,desc=可选。面板走 Tailscale 节点时填该节点或策略组名称，留空按 Loon 规则走
 
 [Script]
-cron */30 * * * * script-path=https://cdn.jsdelivr.net/gh/catevan/js@main/ql_sync.js, timeout=120, tag=青龙同步定时检查, argument=[{qlUrl},{clientId},{clientSecret},{syncKeys},{notify},{force},{qlNode}]
-generic script-path=https://cdn.jsdelivr.net/gh/catevan/js@main/ql_sync.js, timeout=120, tag=青龙立即同步, img-url=arrow.triangle.2.circlepath, argument=[{qlUrl},{clientId},{clientSecret},{syncKeys},{notify},{force},{qlNode}]
+cron */30 * * * * script-path=https://gcore.jsdelivr.net/gh/catevan/js@main/ql_sync.js, timeout=120, tag=青龙同步定时检查, argument=[{qlUrl},{clientId},{clientSecret},{syncKeys},{notify},{force},{qlNode}]
+generic script-path=https://gcore.jsdelivr.net/gh/catevan/js@main/ql_sync.js, timeout=120, tag=青龙立即同步, img-url=arrow.triangle.2.circlepath, argument=[{qlUrl},{clientId},{clientSecret},{syncKeys},{notify},{force},{qlNode}]
