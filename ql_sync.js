@@ -27,6 +27,7 @@ var CLIENT_SECRET = String(arg.clientSecret || "");
 var SYNC_KEYS = String(arg.syncKeys || "jtc_data");
 var NOTIFY = arg.notify !== false && arg.notify !== "false";
 var FORCE = arg.force === true || arg.force === "true";
+var QL_NODE = String(arg.qlNode || "");
 
 function log(msg) { console.log("[青龙同步] " + msg); }
 function notify(title, body) {
@@ -39,7 +40,8 @@ function hash(s) {
 }
 function request(method, url, headers, body) {
   return new Promise(function (resolve) {
-    var opts = { url: url, headers: headers || {}, timeout: 20 };
+    var opts = { url: url, headers: headers || {}, timeout: 20000 };
+    if (QL_NODE) opts.node = QL_NODE;
     if (body !== undefined) opts.body = typeof body === "string" ? body : JSON.stringify(body);
     var fn = $httpClient[method.toLowerCase()];
     fn.call($httpClient, opts, function (error, response, data) {
@@ -76,7 +78,7 @@ async function main() {
   var tokenJson = parseJson(tokenRes.data);
   var token = tokenJson && tokenJson.data && tokenJson.data.token;
   if (!token) {
-    log("获取青龙 token 失败: HTTP " + tokenRes.status + " " + String(tokenRes.data).slice(0, 200));
+    log("获取青龙 token 失败: HTTP " + tokenRes.status + " error=" + (tokenRes.error || "") + " " + String(tokenRes.data).slice(0, 200) + " url=" + QL_URL);
     notify("青龙同步失败", "获取 token 失败，检查面板地址和应用凭证");
     return;
   }
@@ -105,7 +107,7 @@ async function main() {
         log(p.env + ": 已同步");
       } else {
         failed.push(p.env);
-        log(p.env + ": 同步失败 HTTP " + res.status + " " + String(res.data).slice(0, 200));
+        log(p.env + ": 同步失败 HTTP " + res.status + " error=" + (res.error || "") + " " + String(res.data).slice(0, 200));
       }
     } catch (e) {
       failed.push(p.env);

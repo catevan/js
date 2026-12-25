@@ -12,7 +12,8 @@ clientSecret = input,"",tag=client_secret,desc=同上，只填在手机上，不
 syncKeys = input,"jtc_data",tag=同步的变量,desc=逗号分隔；本地key与青龙变量名不同时写 本地key=变量名，如 jtc_data,other_token=OTHER_DATA
 notify = switch,true,tag=结果通知,desc=同步成功或失败时推送通知
 force = switch,false,tag=强制同步,desc=打开后忽略变化检测全部重推，平时保持关闭
+qlNode = input,"",tag=指定节点/策略组,desc=可选。面板走 Tailscale 节点时填该节点或策略组名称，留空按 Loon 规则走
 
 [Script]
-cron */30 * * * * script-path=https://cdn.jsdelivr.net/gh/catevan/js@main/ql_sync.js, timeout=120, tag=青龙同步定时检查, argument=[{qlUrl},{clientId},{clientSecret},{syncKeys},{notify},{force}]
-generic script-path=https://cdn.jsdelivr.net/gh/catevan/js@main/ql_sync.js, timeout=120, tag=青龙立即同步, img-url=arrow.triangle.2.circlepath, argument=[{qlUrl},{clientId},{clientSecret},{syncKeys},{notify},{force}]
+cron */30 * * * * script-path=https://cdn.jsdelivr.net/gh/catevan/js@main/ql_sync.js, timeout=120, tag=青龙同步定时检查, argument=[{qlUrl},{clientId},{clientSecret},{syncKeys},{notify},{force},{qlNode}]
+generic script-path=https://cdn.jsdelivr.net/gh/catevan/js@main/ql_sync.js, timeout=120, tag=青龙立即同步, img-url=arrow.triangle.2.circlepath, argument=[{qlUrl},{clientId},{clientSecret},{syncKeys},{notify},{force},{qlNode}]
